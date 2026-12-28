@@ -26,6 +26,9 @@ python3 tools/update_original.py 2.11.4    # download the tag and update src/
 This checks out the tag in `original/faad2` and then calls `tools/create_library.py`, which you can also run on its own
 to regenerate the library from the current checkout. If a tag is not supported, `src/` is left unchanged.
 
+Only versions up to 2.11.x are supported: newer versions are just a wrapper for libfaad3, so use the
+[faad3 library](https://github.com/FreewareAdvancedAudio/faac) instead.
+
 `create_library.py` copies `include/neaacdec.h` and `libfaad/` into `src/`, generates `src/faad.h`, `src/faad2.h` and
 `src/libfaad/faad_config.h` (replaces the cmake `config.h` defines) and patches `common.h` to include it,
 because Arduino cannot pass compiler defines. It also patches the codebook includes and the ARM assembler in `fixed.h`

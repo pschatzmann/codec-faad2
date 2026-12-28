@@ -19,6 +19,7 @@ import argparse
 import json
 import re
 import shutil
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -149,6 +150,15 @@ includes=neaacdec.h
 """
 
 
+def check_version(version: str):
+    """Ends with an error for versions after 2.11: they do not contain the decoder any more"""
+    match = re.fullmatch(r"(\d+)[._](\d+)([._-].*)?", version)
+    if match and (int(match.group(1)), int(match.group(2))) > (2, 11):
+        sys.exit(f"faad2 {version} is not supported: the last supported version is 2.11.x.\n"
+                 "Newer versions are only a wrapper for libfaad3: please use the faad3 library instead "
+                 "(https://github.com/FreewareAdvancedAudio/faac)")
+
+
 def read_version(original: Path) -> str:
     with open(original / "properties.json") as f:
         return json.load(f)["PACKAGE_VERSION"]
@@ -214,6 +224,7 @@ def main():
     original, dest = args.original.resolve(), args.dest.resolve()
     src = dest / "src"
     version = read_version(original)
+    check_version(version)
 
     copy_sources(original, src)
     generate_faad_h(original, src, version)

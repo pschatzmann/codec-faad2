@@ -16,6 +16,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from create_library import check_version
+
 ROOT = Path(__file__).resolve().parent.parent
 ORIGINAL = ROOT / "original" / "faad2"
 CREATE_LIBRARY = Path(__file__).resolve().parent / "create_library.py"
@@ -71,6 +73,7 @@ def main():
         if args.list:
             list_tags()
             return
+        check_version(args.tag)
         previous = current_revision()
         download(args.tag)
     except subprocess.CalledProcessError as e:
